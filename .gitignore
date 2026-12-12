@@ -1,0 +1,7 @@
+.vercel
+.env*
+.vercel
+.next
+node_modules
+coverage
+drizzle/meta

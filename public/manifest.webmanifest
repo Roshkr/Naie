@@ -1,0 +1,14 @@
+{
+  "name": "Naie — Salon Bookings",
+  "short_name": "Naie",
+  "description": "Discover salons and book your next appointment.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f6f1",
+  "theme_color": "#f8f6f1",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
