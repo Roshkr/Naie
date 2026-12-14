@@ -3,12 +3,13 @@
 import { UserButton } from "@clerk/nextjs";
 import { ArrowLeft, ArrowUpRight, CircleHelp } from "lucide-react";
 import Link from "next/link";
+import { Logo } from "@/components/logo";
 
 export function AppHeader({ subtitle, backLink = "/" }: { subtitle?: string; backLink?: string }) {
   return (
     <header className="app-header">
       <div className="app-header-left">
-        <Link className="app-brand" href="/"><span>n</span> naie.</Link>
+        <Logo className="app-brand" />
         {subtitle && <span className="app-header-subtitle">{subtitle}</span>}
       </div>
       <div className="app-header-actions">
@@ -21,5 +22,5 @@ export function AppHeader({ subtitle, backLink = "/" }: { subtitle?: string; bac
 }
 
 export function AppFooter() {
-  return <footer className="app-footer"><span>naie<span className="brand-dot">.</span></span><span>A little more you, every visit.</span><Link href="/">Discover salons <ArrowUpRight size={13} /></Link></footer>;
+  return <footer className="app-footer"><Logo /><span>A little more you, every visit.</span><Link href="/">Discover salons <ArrowUpRight size={13} /></Link></footer>;
 }

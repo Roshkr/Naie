@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { AppHeader } from "@/components/app-header";
+import { Logo } from "@/components/logo";
 
 export default function SalonSetupPage() {
   const { user } = useUser();
@@ -64,7 +65,7 @@ export default function SalonSetupPage() {
           <p className="signed-in-note">Setting up as {user?.primaryEmailAddress?.emailAddress || "your Naie account"}</p>
         </form>
       </main>
-      <div className="app-page-bottom"><Link href="/">← Back to discovery</Link><span>naie<span className="brand-dot">.</span></span></div>
+      <div className="app-page-bottom"><Link href="/">← Back to discovery</Link><Logo /></div>
     </div>
   );
 }

@@ -4,7 +4,6 @@ import { SignedIn, SignedOut, UserButton, useUser } from "@clerk/nextjs";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, MapPin, Search, Scissors, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
 type Salon = {
