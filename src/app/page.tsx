@@ -1,6 +1,6 @@
 "use client";
 
-import { SignedIn, SignedOut, UserButton, useUser } from "@clerk/nextjs";
+import { useSession } from "next-auth/react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, MapPin, Search, Scissors, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
@@ -19,7 +19,8 @@ type Salon = {
 const cacheKey = "naie:salons:v1";
 
 export default function HomePage() {
-  const { isSignedIn } = useUser();
+  const { status } = useSession();
+  const isSignedIn = status === "authenticated";
   const [salons, setSalons] = useState<Salon[]>([]);
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
@@ -78,14 +79,17 @@ export default function HomePage() {
           <a href="#how-it-works">How it works</a>
         </nav>
         <div className="top-actions">
-          <SignedIn>
-            <Link className="quiet-link" href="/app">My Naie <ArrowUpRight size={14} /></Link>
-            <UserButton />
-          </SignedIn>
-          <SignedOut>
-            <Link className="quiet-link" href="/sign-in">Sign in</Link>
-            <Link className="button button-dark top-cta" href="/sign-up">Get started <ArrowRight size={15} /></Link>
-          </SignedOut>
+          {isSignedIn ? (
+            <>
+              <Link className="quiet-link" href="/app">My Naie <ArrowUpRight size={14} /></Link>
+              <button className="button-outline" onClick={() => {}}>Profile</button>
+            </>
+          ) : (
+            <>
+              <Link className="quiet-link" href="/sign-in">Sign in</Link>
+              <Link className="button button-dark top-cta" href="/sign-up">Get started <ArrowRight size={15} /></Link>
+            </>
+          )}
         </div>
       </header>
 

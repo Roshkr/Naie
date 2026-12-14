@@ -1,6 +1,6 @@
 "use client";
 
-import { useUser } from "@clerk/nextjs";
+import { useSession } from "next-auth/react";
 import { ArrowRight, Scissors, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -9,7 +9,7 @@ import { AppHeader } from "@/components/app-header";
 import { Logo } from "@/components/logo";
 
 export default function SalonSetupPage() {
-  const { user } = useUser();
+  const { data: session } = useSession();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -62,7 +62,7 @@ export default function SalonSetupPage() {
           {error && <p className="form-error" role="alert">{error}</p>}
           <button className="button button-dark form-submit" type="submit" disabled={busy}>{busy ? "Setting up…" : "Create your salon"} <ArrowRight size={15} /></button>
           <p className="form-fineprint">By continuing, you agree to keep your salon details up to date.</p>
-          <p className="signed-in-note">Setting up as {user?.primaryEmailAddress?.emailAddress || "your Naie account"}</p>
+          <p className="signed-in-note">Setting up as {session?.user?.email || "your Naie account"}</p>
         </form>
       </main>
       <div className="app-page-bottom"><Link href="/">← Back to discovery</Link><Logo /></div>

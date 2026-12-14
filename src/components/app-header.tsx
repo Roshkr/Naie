@@ -1,11 +1,13 @@
 "use client";
 
-import { UserButton } from "@clerk/nextjs";
+import { signOut, useSession } from "next-auth/react";
 import { ArrowLeft, ArrowUpRight, CircleHelp } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 
 export function AppHeader({ subtitle, backLink = "/" }: { subtitle?: string; backLink?: string }) {
+  const { data: session } = useSession();
+
   return (
     <header className="app-header">
       <div className="app-header-left">
@@ -15,7 +17,16 @@ export function AppHeader({ subtitle, backLink = "/" }: { subtitle?: string; bac
       <div className="app-header-actions">
         <Link href={backLink} className="app-back-link"><ArrowLeft size={15} /> <span>Back</span></Link>
         <a className="help-link" href="mailto:hello@naie.app" aria-label="Get help"><CircleHelp size={17} /></a>
-        <UserButton />
+        {session ? (
+          <div className="user-profile">
+            <span>{session.user?.name || session.user?.email || "User"}</span>
+            <button className="button-outline" onClick={() => signOut({ callbackUrl: "/" })}>
+              Sign out
+            </button>
+          </div>
+        ) : (
+          <Link className="button button-dark" href="/sign-in">Sign in</Link>
+        )}
       </div>
     </header>
   );

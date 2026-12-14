@@ -1,37 +1,18 @@
-import { auth, currentUser } from "@clerk/nextjs/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { eq } from "drizzle-orm";
 import { db, getDb } from "@/lib/db";
 import { users } from "@/lib/db/schema";
 
 export async function getSessionUser() {
-  const { userId } = await auth();
-  if (!userId || !db) return null;
+  const session = await getServerSession(authOptions) as { user?: { email?: string } } | null;
+  if (!session?.user?.email || !db) return null;
 
-  const clerkUser = await currentUser();
-  if (!clerkUser) return null;
-  const displayName =
-    clerkUser.fullName ||
-    [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ") ||
-    clerkUser.primaryEmailAddress?.emailAddress ||
-    clerkUser.primaryPhoneNumber?.phoneNumber ||
-    "Naie customer";
   const [user] = await getDb()
-    .insert(users)
-    .values({
-      clerkId: userId,
-      displayName,
-      email: clerkUser.primaryEmailAddress?.emailAddress ?? null,
-      phone: clerkUser.primaryPhoneNumber?.phoneNumber ?? null,
-    })
-    .onConflictDoUpdate({
-      target: users.clerkId,
-      set: {
-        displayName,
-        email: clerkUser.primaryEmailAddress?.emailAddress ?? null,
-        phone: clerkUser.primaryPhoneNumber?.phoneNumber ?? null,
-      },
-    })
-    .returning();
+    .select()
+    .from(users)
+    .where(eq(users.email, session.user.email))
+    .limit(1);
   return user ?? null;
 }
 

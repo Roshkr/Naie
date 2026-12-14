@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { ClerkProvider } from "@clerk/nextjs";
+import { SessionProviderWrapper } from "@/components/session-provider";
 import "./globals.css";
 import { PwaRegister } from "@/components/pwa-register";
 
@@ -18,15 +18,17 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <ClerkProvider>
+    <SessionProviderWrapper>
       <html lang="en-IN">
         <body>
           <PwaRegister />
           {children}
         </body>
       </html>
-    </ClerkProvider>
+    </SessionProviderWrapper>
   );
 }
