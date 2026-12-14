@@ -1,6 +1,8 @@
 "use client";
 
 import { SignedIn, SignedOut, UserButton, useUser } from "@clerk/nextjs";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, MapPin, Search, Scissors, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { Logo } from "@/components/logo";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -71,7 +73,7 @@ export default function HomePage() {
   return (
     <main>
       <header className="topbar">
-        <Link className="brand" href="/">naie<span className="brand-dot">.</span></Link>
+        <Logo className="brand" />
         <nav className="main-nav" aria-label="Main navigation">
           <a href="#discover">Discover</a>
           <a href="#how-it-works">How it works</a>
@@ -173,7 +175,7 @@ export default function HomePage() {
       </section>
 
       <footer className="footer">
-        <Link className="brand" href="/">naie<span className="brand-dot">.</span></Link>
+        <Logo className="brand" />
         <p>A little more you, every visit.</p>
         <div><Link href="/sign-up?redirect_url=%2Fapp%2Fsetup">For salon owners <ArrowUpRight size={13} /></Link><span>© {new Date().getFullYear()} Naie</span></div>
       </footer>
