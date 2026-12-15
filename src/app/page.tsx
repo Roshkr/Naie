@@ -82,7 +82,7 @@ export default function HomePage() {
           {isSignedIn ? (
             <>
               <Link className="quiet-link" href="/app">My Naie <ArrowUpRight size={14} /></Link>
-              <button className="button-outline" onClick={() => {}}>Profile</button>
+              <Link className="button-outline" href="/app/customer">Profile</Link>
             </>
           ) : (
             <>

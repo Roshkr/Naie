@@ -11,8 +11,8 @@
   --gold: #c09a69;
   --line: #e5e1da;
   --white: #fffefa;
-  --font-sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Aptos", "Segoe UI", sans-serif;
+  --font-serif: "Aptos", "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; }

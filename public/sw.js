@@ -1,4 +1,4 @@
-const CACHE = "naie-shell-v1";
+const CACHE = "naie-shell-v2";
 const SHELL = ["/", "/offline", "/manifest.webmanifest", "/icon.svg"];
 const READ_ONLY_PAGES = new Set(["/", "/app/customer", "/app/owner"]);
 
@@ -10,8 +10,12 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))),
-    ),
+      Promise.all(
+        keys
+          .filter((key) => key.startsWith("naie-shell-") && key !== CACHE)
+          .map((key) => caches.delete(key))
+      )
+    )
   );
   self.clients.claim();
 });
